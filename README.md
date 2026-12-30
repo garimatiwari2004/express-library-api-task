@@ -14,3 +14,7 @@ npm run dev
 ```
 
 `npm run dev` restarts the server whenever you save a file. Nothing will run until you complete Task 1.
+
+## Django implementation
+
+A complete Django version of this exercise lives in [`django_book_server/`](django_book_server/README.md). It keeps the Express starter files above intact. Follow that folder's README to run the Django server on port 3000.
