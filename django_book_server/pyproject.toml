@@ -1,0 +1,9 @@
+[project]
+name = "django-book-server"
+version = "0.1.0"
+description = "Django version of the Express book server fundamentals task"
+requires-python = ">=3.11"
+dependencies = ["Django>=5.2,<6.2"]
+
+[tool.uv]
+package = false
