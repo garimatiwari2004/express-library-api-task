@@ -22,4 +22,34 @@ router.get('/:id',(req,res)=>{
     }
     res.json(book);
 });
+router.post('/',(req,res)=>{
+    const newBook={
+        id:books.length+1,
+        title:req.body.title,
+        author:req.body.author,
+        year:req.body.year
+    };
+    books.push(newBook);
+    res.status(201).json(newBook);
+})
+router.put('/:id',(req,res)=>{
+    const id=Number(req.params.id);
+    const book=books.find((b)=>b.id===id);
+    if(!book){
+        return res.status(404).json({message:"Book not found"});
+    }
+    book.title=req.body.title;
+    book.author=req.body.author;
+    book.year=req.body.year;
+    res.json(book);
+});
+router.delete('/:id',(req,res)=>{
+    const id = Number(req.params.id);
+    const ind=books.findIndex((b)=>b.id===id);
+    if(ind===-1){
+        return res.status(404).json({message:"Book not found"});
+    }
+    books.splice(ind,1);
+    res.json({message:"Book deleted successfully"});
+});
 module.exports=router;
