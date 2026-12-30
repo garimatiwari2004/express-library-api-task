@@ -9,7 +9,7 @@ router.get("/", (req, res) => {
 
     if(author) {
         const result = books.filter((book)=> {
-            book.author.toLowerCase().includes(author.toLocaleLowerCase())
+            return book.author.toLowerCase().includes(author.toLocaleLowerCase())
         });
 
         return res.json(result);
