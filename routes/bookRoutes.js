@@ -28,4 +28,55 @@ router.get('/:id', (req, res) => {
     res.json(book);
 });
 
+router.post('/' , (req , res) => {
+    const {title, author, year} = req.body;
+    
+    const newId = books.length > 0 ? Math.max(...books.map(b => b.id)) + 1 : 1;
+    
+    const newBook = {
+        "id" : newId,
+        title,
+        author,
+        year
+    };
+
+    books.push(newBook);
+
+    console.log(books);
+    
+    res.status(201).json(newBook);
+    
+});
+
+router.put('/:id', (req, res) => {
+    const bookId = Number(req.params.id);
+    
+    const { title, author, year } = req.body;
+    const book = books.find(b => b.id === bookId);    
+    
+    if(!book){
+        return res.status(404).json('{ "message": "Book not found" }');
+    }
+    
+    book.title = title;
+    book.author = author;
+    book.year = year;
+    
+    res.json(book);
+});
+
+router.delete('/:id', (req, res) => {
+    const id = Number(req.params.id);
+
+    const index = books.findIndex(b => b.id === id);
+    
+    if(index == -1){
+        return res.status(404).json('{ "message": "Book not found" }');
+    }
+
+    books.splice(index, 1);
+
+    res.json(`{ "message": "Book deleted" }`);
+});
+
 module.exports = router;
