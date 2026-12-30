@@ -1,1 +1,29 @@
 // Tasks 1, 3, 4, 5 and 6: write your code here
+const express = require('express')
+const app = express()
+const bookRouter = require('./routes/bookRoutes')
+const logger = require('./middleware/logger')
+const notFound = require('./middleware/notFound')
+const errorHandler = require('./middleware/errorHandler')
+
+app.use(express.json())
+app.use(logger)
+
+app.use(express.static('public'))
+
+app.get('/',(req,res)=>{
+  res.send('Welcome to the Book Server')
+})
+
+app.use('/books',bookRouter)
+
+app.get('/crash',(req,res)=>{
+  throw new Error('Something went wrong')
+})
+
+app.use(notFound)
+app.use(errorHandler)
+
+app.listen(3000,()=>{
+  console.log("Server is running on port 3000")
+})
