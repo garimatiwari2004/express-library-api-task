@@ -1,1 +1,28 @@
 // Tasks 2, 3 and 4: write your code here
+const express=require("express");
+const router=express.Router();
+const books=require("../data/books");
+router.get('/', (req, res) => {
+    const author=req.query.author;
+    if(author)
+    {
+        const filteredBooks=books.filter(book=>
+            book.author.toLowerCase().includes(author.toLowerCase())
+        );
+        return res.json(filteredBooks);
+    }
+    res.json(books);
+});
+router.get('/:id',(req,res)=>{
+    const id=Number(req.params.id);
+    const book=books.find(book=>book.id==id);
+    if(!book)
+    {
+        return res.status(404).json({
+            message:'Book not found'
+        });
+    }
+    res.json(book);
+})
+
+module.exports=router;
