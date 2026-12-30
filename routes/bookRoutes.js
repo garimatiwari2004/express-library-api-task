@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const books = require('../data/books');
+const validateBook = require('../middleware/validateBook');
 
 router.use(express.json());
 
@@ -21,7 +22,7 @@ router.get('/:id', (req, res) => {
     res.json(books[index]);
 });
 
-router.post('/', (req, res) => {
+router.post('/', validateBook, (req, res) => {
     const { title, author, year } = req.body;
     const id = createUniqueId();
 
@@ -31,10 +32,10 @@ router.post('/', (req, res) => {
         author, 
         year: Number(year)
     });
-    res.status(201).json(newBook);
+    res.status(201).send(newBook);
 });
 
-router.put('/:id', (req, res) => {
+router.put('/:id', validateBook, (req, res) => {
     const id = Number(req.params.id);
     const { title, author, year } = req.body;
 
@@ -48,7 +49,7 @@ router.put('/:id', (req, res) => {
         Number(year)
     ];
 
-    res.json(books[index]);
+    res.send(books[index]);
 });
 
 router.delete('/:id', (req, res) => {
