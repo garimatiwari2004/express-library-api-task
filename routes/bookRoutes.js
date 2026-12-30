@@ -43,6 +43,77 @@ router.get('/:id',(req,res)=>{
   })
 })
 
+router.post('/',(req,res)=>{
+  const { title , author , year } = req.body 
+  const id = books[books.length-1].id+1
+
+  if(title!="" && title!==undefined && author!="" && author!==undefined && year!==undefined){
+    const arr = {
+      id : id ,
+      title : title ,
+      author : author,
+      year : Number(year)
+    }
+
+    books.push(arr)
+    return res.status(201).json({
+      mssg : 'Book added successfully',
+      book : arr 
+    })
+  }
+
+  res.status(404).json({
+    mssg : 'Cant add book'
+  })
+})
+
+
+router.put('/:id',(req,res)=>{
+  const id = Number(req.params.id)
+
+  const idx = books.findIndex((e)=>e.id===id)
+  if(idx===-1){
+    return res.status(404).json({
+      mssg : 'Cant update book details , id doesnt exists'
+    })
+  }
+
+  const {title,author,year} = req.body
+  if(title!=="" && title!==undefined && author!="" && author!==undefined && year!==undefined){
+    books[idx] = {
+      id : id,
+      title : title,
+      name : author ,
+      year : Number(year)
+    }
+
+    return res.status(200).json({
+      mssg : 'Book details updated successfully',
+      book : books[idx]
+    })
+  }
+
+  res.status(404).json({
+    mssg : 'Cant update details due to missing field'
+  })
+})
+
+
+router.delete('/:id',(req,res)=>{
+  const id = Number(req.params.id)
+
+  const idx = books.findIndex((e)=>e.id===id)
+  if(idx===-1){
+    return res.status(404).json({
+      mssg : 'Book does nt exists'
+    })
+  }
+
+  const data = books.splice(idx,1)
+  res.status(200).json({
+    mssg : 'Book deleted'
+  })
+})
 
 
 module.exports = router
