@@ -5,8 +5,20 @@ const router = express.Router();
 const books = require('../data/books');
 
 router.get('/', (req, res) => {
+    const author = req.query.author;
+
+    if (author) {
+        const filteredBooks = books.filter(book =>
+            book.author.toLowerCase().includes(author.toLowerCase())
+        );
+
+        return res.json(filteredBooks);
+    }
+
     res.json(books);
 });
+
+// GET book by ID
 router.get('/:id', (req, res) => {
     const id = Number(req.params.id);
 
@@ -17,6 +29,22 @@ router.get('/:id', (req, res) => {
     }
 
     res.json(book);
+});
+
+// POST a new book
+router.post('/', (req, res) => {
+    const newBook = {
+        id: books.length > 0
+            ? Math.max(...books.map(book => book.id)) + 1
+            : 1,
+        title: req.body.title,
+        author: req.body.author,
+        year: req.body.year
+    };
+
+    books.push(newBook);
+
+    res.status(201).json(newBook);
 });
 
 module.exports = router;
