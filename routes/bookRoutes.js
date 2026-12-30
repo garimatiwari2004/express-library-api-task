@@ -21,4 +21,53 @@ router.get('/:id', (req, res) => {
     res.json(books[index]);
 });
 
+router.post('/', (req, res) => {
+    const { title, author, year } = req.body;
+    const id = createUniqueId();
+
+    const newBook = ({
+        id,
+        title,
+        author, 
+        year: Number(year)
+    });
+    res.status(201).json(newBook);
+});
+
+router.put('/:id', (req, res) => {
+    const id = Number(req.params.id);
+    const { title, author, year } = req.body;
+
+    const index = books.findIndex(p => p.id === id);
+    if (index === -1) res.status(404).json({ "message": "Book not found" });
+    
+    books[index] = [
+        id,
+        title,
+        author,
+        Number(year)
+    ];
+
+    res.json(books[index]);
+});
+
+router.delete('/:id', (req, res) => {
+    const id = Number(req.params.id);
+    const index = books.findIndex(p => p.id === id);
+    if (index === -1) res.status(404).json({ "message": "Book not found" });
+
+    books.splice(index, 1);
+    res.json({ "message": "Book deleted" });
+});
+
 module.exports = router;
+
+
+function createUniqueId() {
+    let id = Math.floor(Math.random() * 100);
+    while (books.find(p => p.id === id)) {
+        id = Math.floor(Math.random() * 100);
+    }
+
+    return id;
+}
