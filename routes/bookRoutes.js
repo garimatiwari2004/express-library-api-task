@@ -2,7 +2,7 @@
 const express=require('express');
 const router=express.Router();
 const books=require('../data/books');
-
+const validateBook =require('../middleware/validateBook');
 // router.get('/',(req,res)=>{
 //     res.json(books);
 // })
@@ -22,7 +22,7 @@ router.get('/:id',(req,res)=>{
     }
     res.json(book);
 });
-router.post('/',(req,res)=>{
+router.post('/',validateBook,(req,res)=>{
     const newBook={
         id:books.length+1,
         title:req.body.title,
@@ -32,7 +32,7 @@ router.post('/',(req,res)=>{
     books.push(newBook);
     res.status(201).json(newBook);
 })
-router.put('/:id',(req,res)=>{
+router.put('/:id',validateBook,(req,res)=>{
     const id=Number(req.params.id);
     const book=books.find((b)=>b.id===id);
     if(!book){
