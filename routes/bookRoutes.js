@@ -47,4 +47,37 @@ router.post('/', (req, res) => {
     res.status(201).json(newBook);
 });
 
+
+router.put('/:id', (req, res) => {
+    const id = Number(req.params.id);
+
+    const book = books.find(book => book.id === id);
+
+    if (!book) {
+        return res.status(404).json({ message: 'Book not found' });
+    }
+
+    book.title = req.body.title;
+    book.author = req.body.author;
+    book.year = req.body.year;
+
+    res.json(book);
+});
+
+
+router.delete('/:id', (req, res) => {
+    const id = Number(req.params.id);
+
+    const bookIndex = books.findIndex(book => book.id === id);
+
+    if (bookIndex === -1) {
+        return res.status(404).json({ message: 'Book not found' });
+    }
+
+    books.splice(bookIndex, 1);
+
+    res.json({ message: 'Book deleted' });
+});
+
+
 module.exports = router;
