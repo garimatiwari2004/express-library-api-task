@@ -1,1 +1,7 @@
-// Task 4: write your code here
+// Task 4
+const logger = (req, res, next)=>{
+    console.log(`${req.method} ${req.originalUrl}`);
+    next();
+};
+
+module.exports = logger;
