@@ -1,1 +1,6 @@
-// Task 4: write your code here
+const handler = (req, res, next) => {
+    console.log(req.method + " " + req.originalUrl);
+    next();
+}
+
+module.exports = handler;
