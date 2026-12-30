@@ -2,7 +2,7 @@
 const express = require('express')
 const router = express.Router()
 const books = require('../data/books')
-
+const validateBook = require('../middleware/validateBook')
 
 router.get('/',(req,res)=>{
   const author = req.query.author
@@ -43,7 +43,7 @@ router.get('/:id',(req,res)=>{
   })
 })
 
-router.post('/',(req,res)=>{
+router.post('/',validateBook,(req,res)=>{
   const { title , author , year } = req.body 
   const id = books[books.length-1].id+1
 
@@ -68,7 +68,7 @@ router.post('/',(req,res)=>{
 })
 
 
-router.put('/:id',(req,res)=>{
+router.put('/:id',validateBook,(req,res)=>{
   const id = Number(req.params.id)
 
   const idx = books.findIndex((e)=>e.id===id)
@@ -96,7 +96,7 @@ router.put('/:id',(req,res)=>{
   res.status(404).json({
     mssg : 'Cant update details due to missing field'
   })
-})
+}) 
 
 
 router.delete('/:id',(req,res)=>{
