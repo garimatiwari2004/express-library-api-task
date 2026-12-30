@@ -8,6 +8,8 @@ const PORT = 3000;
 
 app.use(express.json());
 app.use(logger);
+
+app.use(express.static(path.join(__dirname, 'public')));
 app.use('/books', bookRoutes);
 
 app.get("/" , (req, res) => {
