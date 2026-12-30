@@ -4,6 +4,9 @@ const app = express();
 app.use(express.json());
 
 app.use('/books', require('./routes/bookRoutes'));
+const logger = require('./middleware/logger');
+app.use(logger);
+
 const port = 3000;
 
 app.get('/', (req, res) => {
