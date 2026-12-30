@@ -1,1 +1,11 @@
-// Tasks 1, 3, 4, 5 and 6: write your code here
+const express = require("express");
+
+const app = express();
+
+app.get("/", (req, res) => {
+    res.send("Welcome to Book server");
+})
+
+app.listen(3000, () => {
+    console.log("Server is working");
+})
