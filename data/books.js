@@ -5,4 +5,4 @@ const books = [
   { id: 3, title: 'Clean Code', author: 'Robert C. Martin', year: 2008 },
 ];
 
-module.exports = books;
+export default books;

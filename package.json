@@ -1,17 +1,29 @@
 {
   "name": "express-library-api-task",
   "version": "1.0.0",
-  "description": "Student task: Express.js fundamentals",
   "private": true,
+  "description": "Student task: Express.js fundamentals",
+  "homepage": "https://github.com/Divya-Jain07/express-library-api-task#readme",
+  "bugs": {
+    "url": "https://github.com/Divya-Jain07/express-library-api-task/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Divya-Jain07/express-library-api-task.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js"
   },
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemon": "^3.1.15"
+  },
   "engines": {
     "node": ">=22"
-  },
-  "dependencies": {
-    "express": "^5.3.0"
   }
 }
