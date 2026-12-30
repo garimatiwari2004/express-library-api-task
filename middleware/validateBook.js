@@ -1,6 +1,3 @@
-const express = require('express');
-const router = express.Router();
-
 function validateBook(req, res, next) {
     const id = req.params.id;
     const { title, author, year } = req.body;
@@ -11,6 +8,4 @@ function validateBook(req, res, next) {
     next();
 }
 
-router.use(validateBook);
-
-module.exports = router;
+module.exports = validateBook;
