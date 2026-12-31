@@ -1,6 +1,7 @@
 // Tasks 2, 3 and 4: write your code here
 const express=require("express");
 const router=express.Router();
+const validateBook=require("../middleware/validateBook");
 const books=require("../data/books");
 router.get('/', (req, res) => {
     const author=req.query.author;
@@ -24,7 +25,7 @@ router.get('/:id',(req,res)=>{
     }
     res.json(book);
 });
-router.post('/',(req,res)=>{
+router.post('/',validateBook,(req,res)=>{
     const {title,author,year}=req.body;
     const newBook={
         id:books.length>0?Math.max(...books.map(book=>book.id))+1:1,
@@ -53,7 +54,7 @@ router.delete('/:id',(req,res)=>{
         message:'Book deleted'
     });
 });
-router.put('/:id',(req,res)=>{
+router.put('/:id',validateBook,(req,res)=>{
     const id=Number(req.params.id);
     const book=books.find(book=>book.id===id);
     if(!book)
@@ -68,4 +69,5 @@ router.put('/:id',(req,res)=>{
     book.year=year;
     res.json(book);
 });
+
 module.exports=router;

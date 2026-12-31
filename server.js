@@ -2,7 +2,9 @@
 const express=require("express");
 const app=express();
 const bookRoute=require("./routes/bookRoutes");
+const logger=require("./middleware/logger");
 app.use(express.json());
+app.use(logger);
 app.use('/books',bookRoute);
 app.get('/',(req,res)=>{
     res.send('Welcome to the Book Server');
